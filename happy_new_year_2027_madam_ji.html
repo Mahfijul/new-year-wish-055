@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Madam Ji ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, and Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#090A0F',
+            obsidian: '#1B2735',
+            gold: '#FFD700',
+            champagne: '#E5C158',
+            rosegold: '#E8B4B8',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Midnight Gradient Background */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      color: #f8f5f0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Fireworks, Stars & Confetti Canvas */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Shimmering Gold Text Effect */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #e5c158 0%,
+        #fff3b0 25%,
+        #ffd700 50%,
+        #e8b4b8 75%,
+        #e5c158 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Soft Glow for Hero Title */
+    .title-glow {
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.35))
+        drop-shadow(0 0 40px rgba(232, 180, 184, 0.2));
+    }
+
+    /* Frosted Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 193, 88, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    /* Enhanced glow when Midnight Message is unlocked */
+    body.celebration-mode .glass-card.message-card {
+      border-color: rgba(255, 215, 0, 0.55);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 36px rgba(255, 215, 0, 0.16),
+        inset 0 1px 0 rgba(255, 243, 176, 0.25);
+    }
+
+    .countdown-box {
+      background: rgba(9, 10, 15, 0.55);
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35),
+        inset 0 0 15px rgba(255, 215, 0, 0.06);
+    }
+
+    /* Fade Up Entry Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 {
+      animation-delay: 0.2s;
+    }
+    .delay-2 {
+      animation-delay: 0.45s;
+    }
+    .delay-3 {
+      animation-delay: 0.7s;
+    }
+    .delay-4 {
+      animation-delay: 0.95s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Smooth Fade Transition for Countdown <-> Celebration Banner */
+    .state-fade {
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .state-hidden {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      pointer-events: none;
+    }
+
+    /* Celebration Banner Glowing Border */
+    .celebration-banner-glow {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.12) 0%,
+        rgba(232, 180, 184, 0.1) 100%
+      );
+      border: 1px solid rgba(255, 215, 0, 0.55);
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.22),
+        inset 0 0 20px rgba(255, 243, 176, 0.08);
+      animation: bannerGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes bannerGlow {
+      from {
+        box-shadow: 0 0 24px rgba(255, 215, 0, 0.18),
+          inset 0 0 16px rgba(255, 243, 176, 0.06);
+      }
+      to {
+        box-shadow: 0 0 42px rgba(255, 215, 0, 0.36),
+          inset 0 0 26px rgba(232, 180, 184, 0.14);
+      }
+    }
+
+    /* Elegant Gold Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, #ffd700 50%, #e8b4b8 100%);
+      color: #090a0f;
+      box-shadow: 0 8px 25px rgba(229, 193, 88, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(255, 215, 0, 0.48);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Modal Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: scale(0.92) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Floating Sparkle Button Pulse */
+    @keyframes gentlePulse {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(255, 215, 0, 0);
+      }
+    }
+
+    .sparkle-fab {
+      animation: gentlePulse 2.8s infinite;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-champagne/30 selection:text-white">
+  <!-- Background Fireworks, Twinkling Stars & Confetti Canvas -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Main Page Content Wrapper -->
+  <main class="relative z-10 flex flex-col items-center px-4 sm:px-6 lg:px-8 pt-12 pb-24 min-h-screen">
+    <!-- Decorative Top Badge -->
+    <div class="fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne/30 bg-white/5 backdrop-blur-md text-xs sm:text-sm tracking-[0.2em] uppercase text-champagne mb-6">
+      <span>✦</span>
+      <span id="topBadgeText">A Midnight Toast To 2027</span>
+      <span>✦</span>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="text-center max-w-4xl mx-auto mt-2 sm:mt-4 w-full">
+      <p class="fade-up delay-1 font-serif italic text-rosegold text-lg sm:text-2xl tracking-wide mb-2">
+        Wishing the very brightest year ahead to
+      </p>
+
+      <h1 class="fade-up delay-2 title-glow">
+        <span class="block font-serif text-4xl sm:text-6xl md:text-7xl font-semibold gold-shimmer leading-tight">
+          Happy New Year 2027
+        </span>
+        <span class="block font-script text-6xl sm:text-7xl md:text-8xl text-rosegold mt-1 sm:mt-2">
+          Madam Ji
+        </span>
+      </h1>
+
+      <!-- Subtle Typewriter Subtitle -->
+      <p
+        id="typewriterText"
+        class="fade-up delay-3 mt-4 text-sm sm:text-base md:text-lg text-slate-200/90 font-light max-w-xl mx-auto min-h-[1.75rem]"
+      ></p>
+
+      <!-- Live Countdown & Post-Midnight Celebration Banner -->
+      <div class="fade-up delay-3 mt-10 sm:mt-12">
+        <!-- Countdown Grid -->
+        <div
+          id="countdownWrapper"
+          class="state-fade grid grid-cols-4 gap-2.5 sm:gap-5 max-w-lg mx-auto"
+        >
+          <div class="countdown-box rounded-2xl py-3.5 px-2 sm:py-5 sm:px-4 backdrop-blur-md">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold gold-shimmer">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-rosegold/90 mt-1">Days</div>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 px-2 sm:py-5 sm:px-4 backdrop-blur-md">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold gold-shimmer">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-rosegold/90 mt-1">Hours</div>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 px-2 sm:py-5 sm:px-4 backdrop-blur-md">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold gold-shimmer">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-rosegold/90 mt-1">Mins</div>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 px-2 sm:py-5 sm:px-4 backdrop-blur-md">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold gold-shimmer">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-rosegold/90 mt-1">Secs</div>
+          </div>
+        </div>
+
+        <!-- Post-Midnight Celebratory Banner (Hidden until midnight or Preview Midnight) -->
+        <div
+          id="celebrationBanner"
+          class="hidden state-fade state-hidden celebration-banner-glow max-w-xl mx-auto rounded-3xl py-6 px-6 sm:px-8 backdrop-blur-md"
+        >
+          <p class="text-[11px] uppercase tracking-[0.26em] text-champagne mb-2">
+            ✦ The Clock Struck Midnight ✦
+          </p>
+          <p class="font-serif text-2xl sm:text-4xl gold-shimmer font-semibold leading-snug">
+            Happy New Year 2027, Madam Ji!
+          </p>
+          <p class="text-xs sm:text-sm text-rosegold mt-2 font-light">
+            Welcome to a brand new chapter—may it shine as brightly, warmly, and effortlessly as you do. ✨🥂
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <button
+            id="wishBtn"
+            type="button"
+            class="btn-gold rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold tracking-wide flex items-center gap-2 cursor-pointer"
+          >
+            <span>Tap for a Wish</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+
+          <button
+            id="fireworksBtn"
+            type="button"
+            class="rounded-full px-6 py-3.5 text-sm sm:text-base font-medium tracking-wide border border-champagne/45 text-champagne bg-white/5 hover:bg-champagne/15 backdrop-blur-md transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>Launch Fireworks</span>
+            <span aria-hidden="true">🎆</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Heartfelt Message Glassmorphism Card -->
+    <section class="fade-up delay-4 w-full max-w-2xl mx-auto mt-14 sm:mt-20">
+      <div class="glass-card message-card rounded-3xl p-7 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Subtle Decorative Corner Accent -->
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-rosegold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Unlocked Special Midnight Message Highlight -->
+        <div
+          id="midnightNoteHighlight"
+          class="hidden mb-7 rounded-2xl p-5 border border-gold/45 bg-gradient-to-br from-gold/15 via-rosegold/10 to-transparent text-center relative overflow-hidden"
+        >
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold mb-2.5">
+            <span>🔓</span>
+            <span>Unlocked Midnight Message</span>
+          </div>
+          <p class="font-serif italic text-base sm:text-lg text-amber-100 leading-relaxed">
+            “Right here, in the very first moments of 2027, my first wish is simply for your happiness—may every dream you hold close find its way to you this year, Madam Ji.”
+          </p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="h-px w-10 bg-gradient-to-r from-transparent to-champagne/70"></span>
+          <span class="font-serif italic text-champagne text-sm sm:text-base tracking-widest uppercase">
+            A Note For You
+          </span>
+          <span class="h-px w-10 bg-gradient-to-l from-transparent to-champagne/70"></span>
+        </div>
+
+        <div class="space-y-4 text-slate-100/90 text-sm sm:text-base leading-relaxed font-light text-center sm:text-left">
+          <p class="font-serif text-lg sm:text-xl text-rosegold italic">
+            Dear Madam Ji,
+          </p>
+
+          <p>
+            kya kr rahi ho???
+          </p>
+          <p>
+            Insta scroll ya teams meeting... Itni busy q rehti ho?? 
+          </p>
+          <p>
+            App to hume yaad krne se rahe... hume hi apko yaad krna padta h... kya kre app humare favorite jo ho 🫠🫠
+          </p>
+          <p>
+            Thodi der k liye ye psge vi scroll kr lo, zyada time nahi lunga.... pata h app bohot busy ho... chalo age ki backchodi english me krte h madam ji 🫠
+          <!-- <p>
+            As the final pages of 2026 turn softly into midnight, I wanted to pause and say thank you for every smile, every conversation, and every little moment that made this year brighter. Somehow, even the ordinary days felt a bit more special with you in them.
+          </p> -->
+
+          <p>
+            Stepping into 2027, my warmest wish for you is a year filled with effortless happiness, bold dreams coming true, gentle mornings, and the kind of laughter that makes your eyes sparkle. May success follow you wherever you go, and may you always be reminded of just how wonderfully rare you are.
+          </p>
+
+          <p>
+            Here's to new adventures, unforgettable memories, and many more reasons to celebrate together in the year ahead.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-champagne/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+          <span class="text-xs uppercase tracking-[0.2em] text-champagne/80">
+            Cheers to 365 New Chances
+          </span>
+          <span class="font-script text-3xl text-rosegold">
+            With Warmest Wishes
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elegant Footer -->
+    <footer class="fade-up delay-4 mt-14 text-center text-xs sm:text-sm text-slate-300/70 tracking-wide">
+      <p>Crafted with warmth just for you &bull; Cheers to 2027 ✨</p>
+    </footer>
+  </main>
+
+  <!-- Discreet "Preview Midnight" Toggle Button (Bottom-Left) -->
+  <button
+    id="previewMidnightBtn"
+    type="button"
+    aria-label="Toggle midnight celebration preview"
+    class="fixed bottom-5 left-5 z-20 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-obsidian/70 hover:bg-obsidian/95 border border-champagne/35 hover:border-gold/70 text-[11px] sm:text-xs font-medium tracking-wider text-champagne/90 hover:text-gold backdrop-blur-md transition-all duration-300 cursor-pointer shadow-lg"
+  >
+    <span id="previewIcon" aria-hidden="true">🎆</span>
+    <span id="previewLabel">Preview Midnight</span>
+  </button>
+
+  <!-- Floating Visual Sparkle Burst Toggle Button (Bottom-Right) -->
+  <button
+    id="sparkleFab"
+    type="button"
+    aria-label="Trigger golden sparkle burst"
+    title="Sparkle Burst"
+    class="sparkle-fab fixed bottom-5 right-5 z-20 p-3.5 rounded-full bg-obsidian/80 border border-champagne/50 text-gold backdrop-blur-md hover:bg-champagne hover:text-midnight transition-all duration-300 cursor-pointer shadow-lg"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.09 6.26L20 10.35l-5.91 2.09L12 18.7l-2.09-6.26L4 10.35l5.91-2.09L12 2zm7 12l1.04 3.13L23 18.17l-2.96 1.04L19 22.34l-1.04-3.13L15 18.17l2.96-1.04L19 14zM5 14l.83 2.5L8.33 17.33l-2.5.83L5 20.66l-.83-2.5L1.67 17.33l2.5-.83L5 14z" />
+    </svg>
+  </button>
+
+  <!-- Interactive Wish / Surprise Modal -->
+  <div
+    id="wishModal"
+    class="modal-backdrop fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-panel glass-card w-full max-w-md rounded-3xl p-7 sm:p-8 text-center relative border border-champagne/40">
+      <!-- Close Button -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close wish card"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div id="wishEmoji" class="text-4xl mb-3">✨</div>
+
+      <p id="wishCounter" class="text-[11px] uppercase tracking-[0.22em] text-champagne/80 mb-2">
+        Note 1 of 7
+      </p>
+
+      <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl gold-shimmer font-semibold mb-3">
+        A Little New Year Note
+      </h2>
+
+      <p id="wishMessage" class="text-slate-100/95 text-sm sm:text-base leading-relaxed font-light min-h-[4.5rem] flex items-center justify-center">
+        Loading your wish...
+      </p>
+
+      <div class="mt-7 flex items-center justify-center gap-3">
+        <button
+          id="nextWishBtn"
+          type="button"
+          class="btn-gold rounded-full px-6 py-2.5 text-sm font-semibold cursor-pointer"
+        >
+          Another Note →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         1. TYPEWRITER SUBTITLE
+         ===================================================================== */
+      const subtitleText =
+        'May every star in the midnight sky bring a little extra magic to your 2027.';
+      const typewriterEl = document.getElementById('typewriterText');
+      let charIndex = 0;
+
+      function runTypewriter() {
+        if (charIndex <= subtitleText.length) {
+          typewriterEl.textContent = subtitleText.slice(0, charIndex);
+          charIndex++;
+          setTimeout(runTypewriter, 38);
+        }
+      }
+      setTimeout(runTypewriter, 900);
+
+      /* =====================================================================
+         2. STATE & LIVE COUNTDOWN TO JANUARY 1, 2027 (LOCAL TIME)
+         ===================================================================== */
+      const targetDate = new Date('2027-01-01T00:00:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+      const countdownWrapper = document.getElementById('countdownWrapper');
+      const celebrationBanner = document.getElementById('celebrationBanner');
+      const midnightNoteHighlight = document.getElementById('midnightNoteHighlight');
+      const topBadgeText = document.getElementById('topBadgeText');
+      const previewMidnightBtn = document.getElementById('previewMidnightBtn');
+      const previewLabel = document.getElementById('previewLabel');
+      const previewIcon = document.getElementById('previewIcon');
+
+      let isPreviewingMidnight = false;
+      let isMidnightActive = false;
+
+      function pad(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function enterCelebrationMode() {
+        if (isMidnightActive) return;
+        isMidnightActive = true;
+        document.body.classList.add('celebration-mode');
+        topBadgeText.textContent = 'Welcome To 2027';
+
+        // Smooth fade out of countdown, fade in of celebration banner
+        countdownWrapper.classList.add('state-hidden');
+        setTimeout(() => {
+          countdownWrapper.classList.add('hidden');
+          celebrationBanner.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            celebrationBanner.classList.remove('state-hidden');
+          });
+        }, 350);
+
+        // Reveal special Midnight Message inside the frosted glass card
+        midnightNoteHighlight.classList.remove('hidden');
+
+        // Kick off celebratory fireworks finale & initial confetti shower
+        launchFireworkSalvo(6);
+        initConfettiShower();
+      }
+
+      function exitCelebrationMode() {
+        if (!isMidnightActive) return;
+        isMidnightActive = false;
+        document.body.classList.remove('celebration-mode');
+        topBadgeText.textContent = 'A Midnight Toast To 2027';
+
+        celebrationBanner.classList.add('state-hidden');
+        setTimeout(() => {
+          celebrationBanner.classList.add('hidden');
+          countdownWrapper.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            countdownWrapper.classList.remove('state-hidden');
+          });
+        }, 350);
+
+        midnightNoteHighlight.classList.add('hidden');
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        // If device clock passed midnight, lock into celebration mode
+        if (distance <= 0) {
+          previewMidnightBtn.classList.add('hidden');
+          enterCelebrationMode();
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        cdDays.textContent = pad(days);
+        cdHours.textContent = pad(hours);
+        cdMinutes.textContent = pad(minutes);
+        cdSeconds.textContent = pad(seconds);
+      }
+
+      // Discreet Preview Midnight toggle handler
+      previewMidnightBtn.addEventListener('click', () => {
+        isPreviewingMidnight = !isPreviewingMidnight;
+        if (isPreviewingMidnight) {
+          previewLabel.textContent = 'Back to Countdown';
+          previewIcon.textContent = '⏳';
+          enterCelebrationMode();
+        } else {
+          previewLabel.textContent = 'Preview Midnight';
+          previewIcon.textContent = '🎆';
+          exitCelebrationMode();
+        }
+      });
+
+      /* =====================================================================
+         3. CANVAS: TWINKLING STARS, FIREWORKS FINALE & CONFETTI SHOWER
+         ===================================================================== */
+      const canvas = document.getElementById('skyCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Twinkling Background Stars
+      const stars = [];
+      const STAR_COUNT = Math.min(130, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.015 + 0.005,
+          dir: Math.random() > 0.5 ? 1 : -1,
+        });
+      }
+
+      // Gold, Champagne, Rose, and Warm White Finale Palette
+      const palette = ['#FFD700', '#E5C158', '#FFF3B0', '#E8B4B8', '#F6D8AE', '#FFFDF7'];
+      const finalePalette = ['#FFD700', '#E5C158', '#FFF8DC', '#F4A6B8', '#E8B4B8', '#FFB347', '#FFFFFF'];
+      const rockets = [];
+      const particles = [];
+      const confetti = [];
+
+      function initConfettiShower() {
+        confetti.length = 0;
+        const count = Math.min(90, Math.floor(width / 14));
+        for (let i = 0; i < count; i++) {
+          confetti.push(createConfettiPiece(true));
+        }
+      }
+
+      function createConfettiPiece(randomY = false) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -15,
+          w: Math.random() * 7 + 4,
+          h: Math.random() * 4 + 2.5,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: Math.random() * 1.4 + 0.9,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.08,
+          color: finalePalette[Math.floor(Math.random() * finalePalette.length)],
+          alpha: Math.random() * 0.45 + 0.5,
+        };
+      }
+
+      function createRocket(x) {
+        const activeColors = isMidnightActive ? finalePalette : palette;
+        rockets.push({
+          x: x !== undefined ? x : Math.random() * width * 0.84 + width * 0.08,
+          y: height + 10,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -(Math.random() * 4.5 + 8.5),
+          targetY: Math.random() * height * 0.42 + height * 0.08,
+          color: activeColors[Math.floor(Math.random() * activeColors.length)],
+          trail: [],
+        });
+      }
+
+      function explode(x, y, baseColor) {
+        const activeColors = isMidnightActive ? finalePalette : palette;
+        const count = isMidnightActive ? 68 : 44;
+        const maxSpeed = isMidnightActive ? 5.2 : 4.2;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = Math.random() * maxSpeed + 1.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: Math.random() * 0.013 + 0.009,
+            size: Math.random() * (isMidnightActive ? 2.8 : 2.3) + 1,
+            color:
+              Math.random() > 0.35
+                ? baseColor
+                : activeColors[Math.floor(Math.random() * activeColors.length)],
+            gravity: 0.045,
+          });
+        }
+      }
+
+      function launchConfettiBurst(originX, originY, count = 55) {
+        const activeColors = isMidnightActive ? finalePalette : palette;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 1.8;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.008,
+            size: Math.random() * 3.5 + 1.5,
+            color: activeColors[Math.floor(Math.random() * activeColors.length)],
+            gravity: 0.09,
+          });
+        }
+      }
+
+      function launchFireworkSalvo(count = 4) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => createRocket(), i * 240);
+        }
+      }
+
+      // Dynamic fireworks launcher (faster finale in post-midnight celebration mode)
+      let fireworkTimer = 0;
+      function scheduleNextAmbientFirework() {
+        clearTimeout(fireworkTimer);
+        const delay = isMidnightActive ? 680 : 2400;
+        const maxRockets = isMidnightActive ? 6 : 3;
+        fireworkTimer = setTimeout(() => {
+          if (document.visibilityState === 'visible' && rockets.length < maxRockets) {
+            createRocket();
+          }
+          scheduleNextAmbientFirework();
+        }, delay);
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.alpha += s.speed * s.dir;
+          if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 244, 214, ${s.alpha})`;
+          ctx.fill();
+        }
+
+        // Draw gentle drifting confetti shower in celebration mode
+        if (isMidnightActive) {
+          for (let i = 0; i < confetti.length; i++) {
+            const c = confetti[i];
+            c.x += c.vx + Math.sin(c.angle) * 0.35;
+            c.y += c.vy;
+            c.angle += c.spin;
+
+            if (c.y > height + 15) {
+              confetti[i] = createConfettiPiece(false);
+            }
+
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.angle);
+            ctx.globalAlpha = c.alpha;
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx.restore();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Update & draw rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 6) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.08;
+
+          ctx.beginPath();
+          if (r.trail.length > 1) {
+            ctx.moveTo(r.trail[0].x, r.trail[0].y);
+            for (let t = 1; t < r.trail.length; t++) {
+              ctx.lineTo(r.trail[t].x, r.trail[t].y);
+            }
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = r.color;
+          ctx.fill();
+
+          if (r.y <= r.targetY || r.vy >= 0) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update & draw firework & burst particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.99;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         4. INTERACTIVE "TAP FOR A WISH" SURPRISE NOTES
+         ===================================================================== */
+      const wishes = [
+        {
+          emoji: '✨',
+          title: 'Your Radiant Smile',
+          text: 'May 2027 give you a thousand new reasons to wear that smile that effortlessly lights up every room you walk into.',
+        },
+        {
+          emoji: '🌙',
+          title: 'A Quiet Promise',
+          text: 'Whenever life feels a little too busy or loud this year, I promise to always be in your corner cheering you on.',
+        },
+        {
+          emoji: '🥂',
+          title: 'Big Dreams Ahead',
+          text: 'Here is to every goal you have secretly been working toward may 2027 turn your hardest work into your proudest wins.',
+        },
+        {
+          emoji: '💫',
+          title: 'Effortless Joy',
+          text: 'Wishing you slow Sunday mornings, great playlists, warm coffee, and unplanned adventures that turn into favorite memories.',
+        },
+        {
+          emoji: '🌹',
+          title: 'Simply Irreplaceable',
+          text: 'Out of all the good things that happened in 2026, knowing you and sharing laughs with you easily topped the list.',
+        },
+        {
+          emoji: '🎆',
+          title: 'Peace & Good Health',
+          text: 'May your days be light, your mind peaceful, your heart full, and your energy protected from anything less than you deserve.',
+        },
+        {
+          emoji: '💌',
+          title: 'Happy New Year, Madam Ji',
+          text: 'Never forget how deeply appreciated you are. May this new chapter be your brightest, happiest, and most unforgettable one yet!',
+        },
+      ];
+
+      let currentWishIdx = 0;
+      const wishModal = document.getElementById('wishModal');
+      const wishBtn = document.getElementById('wishBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const nextWishBtn = document.getElementById('nextWishBtn');
+      const wishEmoji = document.getElementById('wishEmoji');
+      const wishCounter = document.getElementById('wishCounter');
+      const modalTitle = document.getElementById('modalTitle');
+      const wishMessage = document.getElementById('wishMessage');
+
+      function renderWish(index) {
+        const w = wishes[index];
+        wishEmoji.textContent = w.emoji;
+        wishCounter.textContent = `Note ${index + 1} of ${wishes.length}`;
+        modalTitle.textContent = w.title;
+        wishMessage.textContent = w.text;
+        nextWishBtn.textContent =
+          index === wishes.length - 1 ? 'Start Over ↻' : 'Another Note →';
+      }
+
+      wishBtn.addEventListener('click', () => {
+        renderWish(currentWishIdx);
+        wishModal.classList.add('active');
+        launchConfettiBurst(width / 2, height / 2, 60);
+      });
+
+      nextWishBtn.addEventListener('click', () => {
+        currentWishIdx = (currentWishIdx + 1) % wishes.length;
+        renderWish(currentWishIdx);
+        launchConfettiBurst(width / 2, height / 2, 42);
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        wishModal.classList.remove('active');
+      });
+
+      wishModal.addEventListener('click', (e) => {
+        if (e.target === wishModal) {
+          wishModal.classList.remove('active');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wishModal.classList.contains('active')) {
+          wishModal.classList.remove('active');
+        }
+      });
+
+      /* =====================================================================
+         5. FIREWORKS & FLOATING SPARKLE BURST BUTTONS
+         ===================================================================== */
+      document.getElementById('fireworksBtn').addEventListener('click', () => {
+        launchFireworkSalvo(5);
+      });
+
+      document.getElementById('sparkleFab').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        launchConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 50);
+        createRocket(rect.left + rect.width / 2);
+      });
+
+      // Boot countdown, animation loop, and ambient fireworks
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      window.addEventListener('load', () => {
+        animate();
+        launchFireworkSalvo(2);
+        scheduleNextAmbientFirework();
+      });
+    })();
+  </script>
+</body>
+</html>
